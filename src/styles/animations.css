@@ -1,0 +1,490 @@
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-arrow {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 2.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  animation: bounce 2s infinite;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(var(--accent-rgb), 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.scroll-arrow:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  background-color: rgba(var(--accent-rgb), 0.2);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Global Transitions */
+* {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+}
+
+/* Button Hover Effects */
+.btn {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform, box-shadow;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Card Hover Effects */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform, box-shadow;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Link Hover Effects */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hero Section Animations */
+.hero-title,
+.hero-subtitle,
+.hero-description,
+.hero-buttons {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-title {
+  animation-delay: 0.2s;
+}
+
+.hero-subtitle {
+  animation-delay: 0.4s;
+}
+
+.hero-description {
+  animation-delay: 0.6s;
+}
+
+.hero-buttons {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Animation for Hero Elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(0);
+  }
+}
+
+/* Floating Elements Styling */
+.floating-elements {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  perspective: 1000px;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.element {
+  position: absolute;
+  font-size: 1.8rem;
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 41, 59, 0.7); /* Dark slate with transparency */
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: default;
+  transition: all 0.3s ease-out;
+  animation: float 6s ease-in-out infinite;
+  will-change: transform, box-shadow;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  padding: 8px;
+  text-align: center;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.element::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.05) 100%);
+  border-radius: 20px;
+  z-index: 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0) scale(1.0, 1.0);
+  transform: translateZ(0);
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.emoji {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  will-change: transform;
+  margin-bottom: 4px;
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0) scale(1.0, 1.0);
+}
+
+/* Specific emoji adjustments */
+.element-2 .emoji {
+  font-size: 2.4rem; /* Slightly larger computer icon */
+  margin-bottom: 6px;
+}
+
+.element-4 .emoji {
+  font-size: 2.3rem; /* Slightly larger gear icon */
+  transform: rotate(30deg); /* Rotate gear for better visibility */
+  margin-bottom: 6px;
+}
+
+.element:hover .emoji {
+  transform: scale(1.15) translateZ(0);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.element-4:hover .emoji {
+  transform: scale(1.15) rotate(30deg) translateZ(0); /* Maintain rotation on hover */
+}
+
+.skill-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  opacity: 0.95;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.element:hover .skill-label {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.element:hover .emoji {
+  transform: scale(1.15) translateZ(0);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.element:hover {
+  transform: translateY(-8px) scale(1.1) rotateY(10deg) !important;
+  box-shadow: 
+    0 15px 30px -5px rgba(0, 0, 0, 0.3),
+    0 25px 40px -10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  background: rgba(51, 65, 85, 0.8); /* Slightly lighter on hover */
+  border-color: rgba(148, 163, 184, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.element::after {
+  content: attr(title);
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  opacity: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.element:hover::after {
+  opacity: 1;
+  bottom: -30px;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Circular Layout */
+.floating-elements {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating Elements */
+.element {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: all 0.3s ease-out;
+  will-change: transform, box-shadow;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  padding: 8px;
+  text-align: center;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.element-1 { 
+  transform: translate(-100px, -100px);
+  animation: float 6s ease-in-out infinite;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 10px 25px -5px rgba(var(--accent-rgb), 0.3);
+}
+
+.element-2 { 
+  transform: translate(100px, -100px);
+  animation: float 6s ease-in-out infinite 1s;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+}
+
+.element-3 { 
+  transform: translate(-140px, 0);
+  animation: float 6s ease-in-out infinite 2s;
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.3);
+}
+
+.element-4 { 
+  transform: translate(140px, 0);
+  animation: float 6s ease-in-out infinite 0.5s;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+}
+
+.element-5 { 
+  transform: translate(-100px, 100px);
+  animation: float 6s ease-in-out infinite 1.5s;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.3);
+}
+
+.element-6 { 
+  transform: translate(100px, 100px);
+  animation: float 6s ease-in-out infinite 2.5s;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.3);
+}
+
+/* Adjust for smaller screens */
+@media (max-width: 768px) {
+  .element {
+    transform: scale(0.8);
+  }
+  
+  .element-1 { transform: translate(-80px, -80px) scale(0.8); }
+  .element-2 { transform: translate(80px, -80px) scale(0.8); }
+  .element-3 { transform: translate(-110px, 0) scale(0.8); }
+  .element-4 { transform: translate(110px, 0) scale(0.8); }
+  .element-5 { transform: translate(-80px, 80px) scale(0.8); }
+  .element-6 { transform: translate(80px, 80px) scale(0.8); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg) translateX(10px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(10px) rotate(-360deg); }
+}
+
+/* Scroll Indicator Animation */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.scroll-arrow {
+  animation: bounce 2s infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.scroll-arrow:hover {
+  transform: scale(1.2);
+}
+
+/* Fade-in Animation for Sections */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Grid Animation */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.stagger-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal Animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.modal {
+  animation: modalFadeIn 0.3s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Form Field Focus Effect */
+.form-input:focus {
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+  border-color: var(--accent-primary);
+  outline: none;
+  transition: all 0.2s ease;
+}

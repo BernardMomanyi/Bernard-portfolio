@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#6B7280"/>
+  
+  <!-- Head -->
+  <circle cx="100" cy="80" r="50" fill="#E5E7EB"/>
+  
+  <!-- Eyes -->
+  <circle cx="80" cy="70" r="8" fill="#4B5563"/>
+  <circle cx="120" cy="70" r="8" fill="#4B5563"/>
+  
+  <!-- Smile -->
+  <path d="M85 110 Q100 130 115 110" stroke="#4B5563" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Shirt -->
+  <path d="M60 140 L50 200 L150 200 L140 140 C140 140 130 160 100 160 C70 160 60 140 60 140Z" fill="#374151"/>
+  
+  <!-- Question mark -->
+  <text x="100" y="130" font-family="Arial" font-size="60" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">?</text>
+</svg>
