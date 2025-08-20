@@ -36,7 +36,7 @@ By following these patterns, you can build applications that scale efficiently w
     tags: ['React', 'Node.js', 'Performance', 'Web Development'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   },
   {
@@ -78,7 +78,7 @@ By leveraging these modern CSS features, you can create more maintainable, perfo
     tags: ['CSS', 'Responsive Design', 'Frontend'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   },
   {
@@ -124,7 +124,7 @@ By following these best practices, you can significantly reduce the attack surfa
     tags: ['Security', 'Web Development', 'Best Practices'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   },
   {
@@ -167,7 +167,7 @@ By mastering these patterns, you can write more maintainable and type-safe appli
     tags: ['TypeScript', 'Web Development', 'Best Practices'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   },
   {
@@ -210,7 +210,7 @@ Staying ahead in web development means continuously learning and adapting to new
     tags: ['Web Development', 'Trends', 'Future'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   },
   {
@@ -253,7 +253,7 @@ By making accessibility a priority from the start, we can create web experiences
     tags: ['Accessibility', 'Web Development', 'Best Practices'],
     author: {
       name: 'Bernard Momanyi',
-      avatar: '/avatars/bernard_working.jpg'
+      avatar: '/avatars/author2.jpg'
     }
   }
 ];
